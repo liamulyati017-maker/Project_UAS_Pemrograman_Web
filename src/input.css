@@ -1,0 +1,25 @@
+@import "tailwindcss" source(none);
+@source "../app";
+
+/* Palet diambil dari foto referensi: kamera merah marun, kain krem, gantungan merah */
+@theme {
+  --color-maroon: #6e1d1f;
+  --color-cherry: #b3343c;
+  --color-blush: #f7e1df;
+  --color-cream: #f5f0e9;
+  --color-silver: #dcd5cd;
+  --color-ink: #2b1a18;
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-silver bg-white shadow-sm; }
+  .label { @apply mb-1 block text-sm font-medium; }
+  .field { @apply w-full rounded-xl border border-silver bg-white px-3 py-2.5 outline-none focus:border-cherry focus:ring-2 focus:ring-cherry/30; }
+  .error { @apply mt-1 block text-sm text-cherry; }
+  .btn-primary { @apply inline-flex cursor-pointer items-center justify-center rounded-xl bg-maroon px-4 py-2.5 text-sm font-semibold text-white hover:bg-cherry; }
+  .btn-secondary { @apply inline-flex cursor-pointer items-center justify-center rounded-xl border border-maroon px-4 py-2.5 text-sm font-semibold text-maroon hover:bg-blush; }
+  .btn-small { @apply rounded-lg px-3 py-1.5 text-xs; }
+  .cell { @apply flex items-center justify-between gap-4 py-1 text-right before:text-xs before:font-normal before:text-ink/50 before:content-[attr(data-label)] md:table-cell md:px-4 md:py-3 md:text-left md:before:hidden; }
+  .page { @apply rounded-lg border border-silver bg-white px-3 py-2 text-sm hover:bg-blush; }
+  .page-active { @apply border-maroon bg-maroon text-white hover:bg-maroon; }
+}

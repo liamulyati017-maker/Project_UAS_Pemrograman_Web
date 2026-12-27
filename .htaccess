@@ -1,0 +1,16 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Folder dan file internal tidak boleh diakses langsung
+    RewriteRule ^(app|core|config|database|src|docs)(/|$) - [F,L]
+    RewriteRule ^(README\.md|package(-lock)?\.json)$ - [F,L]
+
+    # File asli (CSS, gambar) dilayani apa adanya
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Selain itu, semua request diarahkan ke front controller
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
