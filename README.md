@@ -122,3 +122,7 @@ uas-web/
 
 ### Tampilan mobile
 <img src="docs/screenshots/16-mobile-login.png" width="250"> <img src="docs/screenshots/17-mobile-beranda.png" width="250"> <img src="docs/screenshots/18-mobile-data.png" width="250">
+
+## Kesimpulan
+
+Aplikasi Cherry Cam berhasil dibuat menggunakan PHP dengan konsep OOP dan modular, serta routing melalui .htaccess. Sistem login membedakan hak akses admin dan user. Admin dapat menambah, mengubah, dan menghapus data barang, sedangkan user hanya dapat melihat dan mencari data. Fitur CRUD, pencarian, filter kategori, dan pagination berjalan dengan baik, dan tampilannya responsive menggunakan Tailwind CSS dengan pendekatan mobile first.
