@@ -1,7 +1,7 @@
 <section class="rounded-3xl bg-maroon p-6 text-white shadow-lg">
     <h1 class="text-2xl font-bold">Halo, <?= e(Auth::user()['name']) ?> ♥</h1>
     <p class="mt-1 text-sm text-white/80">
-        <?= Auth::isAdmin() ? 'Kamu bisa menambah, mengubah, dan menghapus data barang.' : 'Kamu bisa melihat dan mencari data barang.' ?>
+        <?= Auth::isAdmin() ? 'Kamu bisa menambah, mengubah, dan menghapus data barang.' : 'Kamu bisa melihat, mencari, dan memesan barang.' ?>
     </p>
     <a href="<?= url('/barang') ?>" class="mt-4 inline-block rounded-xl bg-cream px-4 py-2 text-sm font-semibold text-maroon">Lihat data barang</a>
 </section>

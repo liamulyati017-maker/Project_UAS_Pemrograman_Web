@@ -16,9 +16,13 @@
             <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase"><?= e($user['role']) ?></span>
             <button class="rounded-lg border border-white/40 px-3 py-1.5 text-sm hover:bg-white/10">Keluar</button>
         </form>
-        <nav class="flex w-full gap-1 text-sm font-medium sm:w-auto">
+        <nav class="flex w-full flex-wrap gap-1 text-sm font-medium sm:w-auto">
             <a class="rounded-lg px-3 py-1.5 hover:bg-white/10" href="<?= url('/') ?>">Beranda</a>
             <a class="rounded-lg px-3 py-1.5 hover:bg-white/10" href="<?= url('/barang') ?>">Data Barang</a>
+            <?php if (!Auth::isAdmin()): ?>
+                <a class="rounded-lg px-3 py-1.5 hover:bg-white/10" href="<?= url('/keranjang') ?>">🛒 Keranjang<?php if (Cart::count()): ?> <span class="ml-1 rounded-full bg-cream px-2 text-xs font-bold text-maroon"><?= Cart::count() ?></span><?php endif; ?></a>
+            <?php endif; ?>
+            <a class="rounded-lg px-3 py-1.5 hover:bg-white/10" href="<?= url('/pesanan') ?>">Pesanan <span id="badge" class="ml-1 hidden rounded-full bg-cream px-2 text-xs font-bold text-maroon"></span></a>
         </nav>
     </div>
 </header>

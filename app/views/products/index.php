@@ -20,7 +20,29 @@
     <a href="<?= url('/barang') ?>" class="btn-secondary">Reset</a>
 </form>
 
-<?php if (!$items): ?>
+<?php if ($items && !Auth::isAdmin()): ?>
+    <div class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+        <?php foreach ($items as $item): ?>
+            <article class="card flex flex-col overflow-hidden">
+                <div class="thumb h-28 rounded-none text-5xl"><?= icon($item['category']) ?></div>
+                <div class="flex flex-1 flex-col p-3">
+                    <p class="text-xs text-ink/50"><?= e($item['category']) ?> · <?= e($item['code']) ?></p>
+                    <p class="text-sm font-semibold"><?= e($item['name']) ?></p>
+                    <p class="mt-auto pt-2 font-bold text-maroon"><?= rupiah($item['price']) ?></p>
+                    <p class="text-xs text-ink/50">Stok <?= e($item['stock']) ?></p>
+                    <?php if ($item['stock'] > 0): ?>
+                        <form method="post" action="<?= url('/keranjang/tambah/' . $item['id']) ?>" class="mt-2">
+                            <?= csrf_field() ?>
+                            <button class="btn-primary btn-small w-full">+ Keranjang</button>
+                        </form>
+                    <?php else: ?>
+                        <p class="mt-2 text-center text-xs text-cherry">Stok habis</p>
+                    <?php endif; ?>
+                </div>
+            </article>
+        <?php endforeach; ?>
+    </div>
+<?php elseif (!$items): ?>
     <p class="card mt-4 p-8 text-center text-ink/60">Barang tidak ditemukan.</p>
 <?php else: ?>
     <!-- Mobile first: kartu di layar kecil, baris tabel mulai ukuran md -->
@@ -34,7 +56,7 @@
                     <th class="px-4 py-3">Kategori</th>
                     <th class="px-4 py-3 text-right">Harga</th>
                     <th class="px-4 py-3 text-right">Stok</th>
-                    <?php if (Auth::isAdmin()): ?><th class="px-4 py-3">Aksi</th><?php endif; ?>
+                    <th class="px-4 py-3">Aksi</th>
                 </tr>
             </thead>
             <tbody class="block space-y-3 md:table-row-group">

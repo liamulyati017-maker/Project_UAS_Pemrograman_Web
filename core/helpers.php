@@ -54,3 +54,9 @@ function abort(int $code): never
     Controller::render('errors/error', ['title' => "Error $code", 'code' => $code, 'message' => $messages[$code] ?? '']);
     exit;
 }
+
+// Gambar kecil pengganti foto barang, sesuai kategori.
+function icon(string $category): string
+{
+    return ['Kamera' => '📷', 'Lensa' => '🔭', 'Aksesori' => '🎀', 'Memori' => '💾'][$category] ?? '📦';
+}

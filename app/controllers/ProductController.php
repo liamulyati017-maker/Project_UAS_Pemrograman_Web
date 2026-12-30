@@ -9,7 +9,9 @@ class ProductController extends Controller
     public function __construct()
     {
         Auth::requireLogin(); // semua halaman barang wajib login
+        (new Order())->expire(); // kembalikan stok pesanan yang lewat waktu
         $this->products = new Product();
+        (new Order())->expire(); // stok pesanan yang lewat batas waktu dikembalikan
     }
 
     public function home(): void

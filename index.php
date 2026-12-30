@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 // Front controller: satu pintu masuk untuk semua request.
+date_default_timezone_set('Asia/Jakarta');
 session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
 
 define('ROOT', __DIR__);
@@ -40,5 +41,19 @@ $router->post('/barang/tambah', [ProductController::class, 'store']);
 $router->get('/barang/ubah/{id}', [ProductController::class, 'edit']);
 $router->post('/barang/ubah/{id}', [ProductController::class, 'update']);
 $router->post('/barang/hapus/{id}', [ProductController::class, 'destroy']);
+
+$router->get('/keranjang', [CartController::class, 'index']);
+$router->post('/keranjang/tambah/{id}', [CartController::class, 'add']);
+$router->post('/keranjang/ubah/{id}', [CartController::class, 'update']);
+$router->get('/checkout', [CartController::class, 'checkout']);
+$router->post('/checkout', [CartController::class, 'store']);
+
+$router->get('/pesanan', [OrderController::class, 'index']);
+$router->get('/pesanan/cek', [OrderController::class, 'check']);
+$router->get('/pesanan/{id}', [OrderController::class, 'show']);
+$router->post('/pesanan/bayar/{id}', [OrderController::class, 'pay']);
+$router->post('/pesanan/konfirmasi/{id}', [OrderController::class, 'confirm']);
+$router->post('/pesanan/selesai/{id}', [OrderController::class, 'finish']);
+$router->post('/pesanan/batal/{id}', [OrderController::class, 'cancel']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
