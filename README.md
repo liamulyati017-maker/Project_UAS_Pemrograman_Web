@@ -123,6 +123,33 @@ uas-web/
 ### Tampilan mobile
 <img src="docs/screenshots/16-mobile-login.png" width="250"> <img src="docs/screenshots/17-mobile-beranda.png" width="250"> <img src="docs/screenshots/18-mobile-data.png" width="250">
 
+## Fitur Belanja
+
+- **Keranjang:** user menambah, mengurangi, dan menghapus barang
+- **Checkout:** mengisi nama, nomor HP, dan alamat pengiriman
+- **Pembayaran:** contoh QR (bukan QRIS asli) yang bisa diunduh, batas waktu 60 menit
+- **Status pesanan:** Menunggu Pembayaran, Menunggu Konfirmasi, Diproses, Selesai, atau Dibatalkan
+- **Stok:** berkurang saat dipesan, kembali jika pesanan dibatalkan
+- **Notifikasi admin:** muncul saat ada pesanan baru, selama halaman admin dibuka
+
+Database tambahan: setelah import `database/schema.sql`, import juga `database/pesanan.sql` (tabel `orders` dan `order_items`).
+
+| Route | Fungsi | Akses |
+|---|---|---|
+| `/keranjang` | Keranjang belanja | User |
+| `/checkout` | Membuat pesanan | User |
+| `/pesanan` | Daftar dan detail pesanan | Admin, User |
+
+Demo online: http://cherrycam-lia.great-site.net (admin / admin123, user / user123)
+
+### Screenshot fitur belanja
+![Katalog](docs/screenshots/19-katalog-user.png)
+![Keranjang](docs/screenshots/20-keranjang.png)
+![Checkout](docs/screenshots/21-checkout.png)
+![Pembayaran](docs/screenshots/22-pembayaran.png)
+![Notifikasi admin](docs/screenshots/23-notifikasi-admin.png)
+![Daftar pesanan](docs/screenshots/24-daftar-pesanan.png)
+![Pesanan diproses](docs/screenshots/25-pesanan-diproses.png)
 ## Kesimpulan
 
 Aplikasi Cherry Cam berhasil dibuat menggunakan PHP dengan konsep OOP dan modular, serta routing melalui .htaccess. Sistem login membedakan hak akses admin dan user. Admin dapat menambah, mengubah, dan menghapus data barang, sedangkan user hanya dapat melihat dan mencari data. Fitur CRUD, pencarian, filter kategori, dan pagination berjalan dengan baik, dan tampilannya responsive menggunakan Tailwind CSS dengan pendekatan mobile first.
